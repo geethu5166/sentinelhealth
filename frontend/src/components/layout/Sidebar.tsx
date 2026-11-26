@@ -47,29 +47,29 @@ export const Sidebar: React.FC<SidebarProps> = ({ open = false, onClose }) => {
 
   const nav = (
     <>
-      <div className="flex items-center justify-between gap-3 border-b p-4">
-        <Link to="/overview" className="flex items-center gap-3 min-w-0" onClick={onClose}>
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[hsl(var(--brand-mark))] font-display text-sm font-bold tracking-wide text-primary-foreground shadow-sm">
+      <div className="flex h-14 items-center justify-between gap-3 border-b border-border px-4">
+        <Link to="/overview" className="flex min-w-0 items-center gap-2.5" onClick={onClose}>
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-foreground font-display text-xs font-medium text-background">
             SH
           </div>
           <div className="min-w-0">
-            <h1 className="truncate font-display text-sm font-semibold tracking-tight">SentinelHealth</h1>
-            <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground">Early Warning</p>
+            <h1 className="truncate text-[15px] font-medium tracking-tight">SentinelHealth</h1>
+            <p className="text-[11px] text-muted-foreground">Early warning</p>
           </div>
         </Link>
         {onClose ? (
           <button
             type="button"
-            className="rounded-md p-1.5 text-muted-foreground hover:bg-muted hover:text-foreground lg:hidden"
+            className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground lg:hidden"
             onClick={onClose}
             aria-label="Close navigation"
           >
-            <X className="h-4 w-4" />
+            <X className="h-4 w-4" strokeWidth={1.5} />
           </button>
         ) : null}
       </div>
 
-      <nav className="flex-1 space-y-1 overflow-y-auto p-3" aria-label="Primary">
+      <nav className="flex-1 space-y-0.5 overflow-y-auto p-3" aria-label="Primary">
         {NAV_ITEMS.map((item) => {
           const Icon = item.icon;
           const isActive =
@@ -81,41 +81,41 @@ export const Sidebar: React.FC<SidebarProps> = ({ open = false, onClose }) => {
               to={item.href}
               onClick={onClose}
               className={cn(
-                "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
+                "flex h-9 items-center gap-2.5 rounded-lg px-3 text-[14px] transition-colors duration-150",
                 isActive
-                  ? "bg-primary text-primary-foreground shadow-sm"
+                  ? "bg-secondary text-foreground"
                   : "text-muted-foreground hover:bg-muted hover:text-foreground"
               )}
               aria-current={isActive ? "page" : undefined}
             >
-              <Icon className="h-4 w-4 shrink-0" aria-hidden />
+              <Icon className="h-4 w-4 shrink-0" strokeWidth={1.5} aria-hidden />
               <span>{item.name}</span>
             </Link>
           );
         })}
       </nav>
 
-      <div className="border-t bg-muted/40 p-3">
+      <div className="border-t border-border p-3">
         <div className="mb-2 flex items-center justify-between gap-2">
-          <div className="min-w-0 truncate pr-1">
-            <p className="truncate text-xs font-semibold">{user?.display_name || user?.email || "Demo User"}</p>
-            <p className="truncate text-[10px] capitalize text-muted-foreground">
+          <div className="min-w-0 truncate pe-1">
+            <p className="truncate text-xs font-medium">{user?.display_name || user?.email || "Operator"}</p>
+            <p className="truncate text-[11px] capitalize text-muted-foreground">
               {humanizeKey(user?.current_role) || "Analyst"}
             </p>
           </div>
           <button
             type="button"
             onClick={handleLogout}
-            className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-background hover:text-destructive"
+            className="rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-destructive"
             aria-label="Sign out"
             title="Sign out"
           >
-            <LogOut className="h-4 w-4" />
+            <LogOut className="h-4 w-4" strokeWidth={1.5} />
           </button>
         </div>
-        <div className="flex items-center justify-between border-t border-border/50 pt-1 text-[10px] text-muted-foreground">
+        <div className="flex items-center justify-between border-t border-border pt-2 text-[11px] text-muted-foreground">
           <span>Asia/Kolkata</span>
-          <span className="font-mono">v0.1.0</span>
+          <span className="font-mono">console</span>
         </div>
       </div>
     </>
@@ -123,13 +123,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ open = false, onClose }) => {
 
   return (
     <>
-      <aside className="hidden h-screen w-64 shrink-0 select-none flex-col border-r bg-card/95 backdrop-blur lg:flex">
+      <aside className="hidden h-screen w-64 shrink-0 select-none flex-col border-r border-border bg-card lg:flex">
         {nav}
       </aside>
 
       <div
         className={cn(
-          "fixed inset-0 z-40 bg-foreground/40 backdrop-blur-[2px] transition-opacity lg:hidden",
+          "fixed inset-0 z-40 bg-foreground/30 transition-opacity duration-200 lg:hidden",
           open ? "opacity-100" : "pointer-events-none opacity-0"
         )}
         onClick={onClose}
@@ -137,7 +137,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ open = false, onClose }) => {
       />
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-50 flex h-screen w-72 max-w-[85vw] select-none flex-col border-r bg-card shadow-panel transition-transform duration-200 lg:hidden",
+          "fixed inset-y-0 start-0 z-50 flex h-screen w-72 max-w-[85vw] select-none flex-col border-r border-border bg-card transition-transform duration-200 ease-unslop lg:hidden",
           open ? "translate-x-0" : "-translate-x-full"
         )}
         aria-hidden={!open}

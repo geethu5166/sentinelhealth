@@ -2,61 +2,70 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Unslop direction (Damir Sokolovsky / CC BY 4.0 skill):
+  Product — early-warning console screening heat and workforce signals for Indian public and occupational operators
+  Character — vigilant, exact, night-ops calm
+  World — district control room, instrument panels, heat-index gauges
+  Moments — episode severity strip; residual observed/expected chart
+  Signature — live screening status dot
+*/
+
 @layer base {
   :root {
-    /* Clinical ops: deep teal + slate — not generic SaaS blue / purple */
-    --background: 168 28% 97%;
-    --foreground: 192 42% 12%;
+    /* Ink-tinted graphite neutrals for long-shift dashboards — surfaces stay grey */
+    --background: 210 12% 97%;
+    --foreground: 215 28% 10%;
     --card: 0 0% 100%;
-    --card-foreground: 192 42% 12%;
-    --primary: 177 48% 28%;
-    --primary-foreground: 168 40% 97%;
-    --secondary: 170 18% 93%;
-    --secondary-foreground: 192 35% 18%;
-    --muted: 170 16% 93%;
-    --muted-foreground: 192 12% 40%;
-    --accent: 170 22% 91%;
-    --accent-foreground: 192 35% 16%;
-    --destructive: 0 72% 48%;
+    --card-foreground: 215 28% 10%;
+    --primary: 177 42% 26%;
+    --primary-foreground: 168 30% 98%;
+    --secondary: 210 10% 94%;
+    --secondary-foreground: 215 20% 18%;
+    --muted: 210 10% 94%;
+    --muted-foreground: 215 10% 42%;
+    --accent: 210 10% 92%;
+    --accent-foreground: 215 20% 16%;
+    --destructive: 0 72% 46%;
     --destructive-foreground: 0 0% 100%;
-    --border: 172 16% 86%;
-    --input: 172 16% 86%;
-    --ring: 177 48% 28%;
-    --radius: 0.55rem;
+    --border: 215 14% 88%;
+    --input: 215 14% 88%;
+    --ring: 177 42% 26%;
+    --radius: 0.625rem;
     --surface-elevated: 0 0% 100%;
-    --brand-mark: 177 55% 22%;
-    --severity-advisory: 199 78% 42%;
-    --severity-watch: 38 92% 45%;
-    --severity-warning: 24 90% 48%;
-    --severity-critical: 0 78% 48%;
-    --severity-emergency: 0 72% 32%;
+    --brand-mark: 177 42% 26%;
+    --severity-advisory: 199 55% 40%;
+    --severity-watch: 38 70% 42%;
+    --severity-warning: 24 75% 44%;
+    --severity-critical: 0 70% 46%;
+    --severity-emergency: 0 65% 34%;
   }
 
   .dark {
-    --background: 195 35% 7%;
-    --foreground: 168 20% 92%;
-    --card: 195 32% 10%;
-    --card-foreground: 168 20% 92%;
-    --primary: 174 42% 45%;
-    --primary-foreground: 195 40% 8%;
-    --secondary: 195 24% 14%;
-    --secondary-foreground: 168 20% 92%;
-    --muted: 195 22% 14%;
-    --muted-foreground: 175 12% 62%;
-    --accent: 195 22% 16%;
-    --accent-foreground: 168 20% 92%;
-    --destructive: 0 62% 42%;
+    --background: 220 14% 7%;
+    --foreground: 210 12% 92%;
+    --card: 220 12% 10%;
+    --card-foreground: 210 12% 92%;
+    --primary: 174 38% 42%;
+    --primary-foreground: 220 20% 6%;
+    --secondary: 220 10% 14%;
+    --secondary-foreground: 210 12% 92%;
+    --muted: 220 10% 14%;
+    --muted-foreground: 215 8% 58%;
+    --accent: 220 10% 16%;
+    --accent-foreground: 210 12% 92%;
+    --destructive: 0 58% 46%;
     --destructive-foreground: 0 0% 100%;
-    --border: 195 20% 18%;
-    --input: 195 20% 18%;
-    --ring: 174 42% 45%;
-    --surface-elevated: 195 30% 12%;
-    --brand-mark: 174 42% 45%;
-    --severity-advisory: 199 78% 55%;
-    --severity-watch: 38 92% 55%;
-    --severity-warning: 24 90% 58%;
-    --severity-critical: 0 78% 58%;
-    --severity-emergency: 0 72% 48%;
+    --border: 220 10% 18%;
+    --input: 220 10% 18%;
+    --ring: 174 38% 42%;
+    --surface-elevated: 220 12% 12%;
+    --brand-mark: 174 38% 42%;
+    --severity-advisory: 199 55% 52%;
+    --severity-watch: 38 70% 52%;
+    --severity-warning: 24 75% 54%;
+    --severity-critical: 0 70% 56%;
+    --severity-emergency: 0 65% 48%;
   }
 }
 
@@ -65,31 +74,17 @@
     @apply border-border;
   }
 
-  html {
-    scroll-behavior: smooth;
-  }
-
   body {
     @apply bg-background text-foreground antialiased;
     font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
     font-feature-settings: "ss01" 1, "cv01" 1;
-    background-image:
-      radial-gradient(ellipse 90% 55% at 0% -10%, hsl(177 40% 80% / 0.35), transparent 55%),
-      radial-gradient(ellipse 70% 45% at 100% 0%, hsl(192 30% 85% / 0.3), transparent 50%),
-      linear-gradient(180deg, hsl(var(--background)), hsl(var(--background)));
     min-height: 100vh;
-  }
-
-  .dark body {
-    background-image:
-      radial-gradient(ellipse 80% 50% at 0% -10%, hsl(174 40% 20% / 0.35), transparent 55%),
-      radial-gradient(ellipse 60% 40% at 100% 0%, hsl(195 35% 18% / 0.4), transparent 50%),
-      linear-gradient(180deg, hsl(var(--background)), hsl(var(--background)));
   }
 
   h1, h2, h3, .font-display {
     font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
     letter-spacing: -0.02em;
+    font-weight: 500;
   }
 
   code, kbd, .font-mono {
@@ -106,51 +101,23 @@
     text-wrap: balance;
   }
 
-  .surface-grid {
-    background-image:
-      linear-gradient(to right, hsl(var(--border) / 0.45) 1px, transparent 1px),
-      linear-gradient(to bottom, hsl(var(--border) / 0.45) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
-
+  /* Quiet login field — ink desk, no color washes */
   .login-atmosphere {
-    background:
-      radial-gradient(ellipse 70% 50% at 15% 20%, hsl(177 45% 35% / 0.35), transparent 55%),
-      radial-gradient(ellipse 55% 45% at 85% 15%, hsl(38 70% 50% / 0.18), transparent 50%),
-      radial-gradient(ellipse 60% 50% at 70% 85%, hsl(192 40% 30% / 0.25), transparent 55%),
-      linear-gradient(155deg, #0b2a2b 0%, #123f40 42%, #0f2f36 100%);
+    background: #0b0d14;
   }
 
-  .animate-fade-up {
-    animation: fade-up 0.55s ease-out both;
-  }
-
-  .animate-fade-in {
-    animation: fade-in 0.45s ease-out both;
-  }
-
-  .animate-soft-pulse {
-    animation: soft-pulse 2.4s ease-in-out infinite;
+  .animate-enter {
+    animation: enter 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
   }
 }
 
-@keyframes fade-up {
+@keyframes enter {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(8px);
   }
   to {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-@keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes soft-pulse {
-  0%, 100% { opacity: 0.55; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.04); }
 }

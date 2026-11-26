@@ -29,7 +29,7 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children, allowe
   if (allowedRoles && user?.current_role && !allowedRoles.includes(user.current_role)) {
     return (
       <div className="p-8 text-center">
-        <h2 className="text-xl font-bold text-destructive">Access restricted</h2>
+        <h2 className="text-xl font-medium text-destructive">Access restricted</h2>
         <p className="mt-2 text-muted-foreground">
           Your role ({user.current_role}) does not have permission to view this resource.
         </p>

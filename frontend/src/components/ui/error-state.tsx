@@ -25,7 +25,7 @@ export const ErrorState: React.FC<ErrorStateProps> = ({
       )}
     >
       <AlertTriangle className="mx-auto h-8 w-8 text-destructive" aria-hidden />
-      <h2 className="mt-3 text-sm font-semibold text-destructive">{title}</h2>
+      <h2 className="mt-3 text-sm font-medium text-destructive">{title}</h2>
       <p className="mt-1 text-xs text-muted-foreground max-w-md mx-auto leading-relaxed">
         {description}
       </p>

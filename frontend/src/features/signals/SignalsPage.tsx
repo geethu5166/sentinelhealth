@@ -18,7 +18,7 @@ export const SignalsPage: React.FC = () => {
     : [];
 
   return (
-    <div className="mx-auto max-w-7xl animate-fade-in space-y-6">
+    <div className="mx-auto max-w-7xl  space-y-6">
       <PageHeader
         title="Surveillance signals"
         description="Privacy-preserving aggregate metrics with automated contributor thresholds and small-cell masking."
@@ -47,7 +47,7 @@ export const SignalsPage: React.FC = () => {
         </div>
       </div>
 
-      <Card className="shadow-panel overflow-hidden">
+      <Card className=" overflow-hidden">
         <CardContent className="p-0">
           {isLoading ? (
             <div className="space-y-3 p-6">
@@ -91,14 +91,14 @@ export const SignalsPage: React.FC = () => {
                           {s.signal_family}
                         </span>
                       </TableCell>
-                      <TableCell className="font-mono text-xs font-semibold">{s.metric_code}</TableCell>
+                      <TableCell className="font-mono text-xs font-medium">{s.metric_code}</TableCell>
                       <TableCell>
                         {s.is_suppressed ? (
                           <span className="text-xs font-medium italic text-amber-700 dark:text-amber-400">
                             Suppressed for privacy
                           </span>
                         ) : (
-                          <span className="text-sm font-bold tabular-nums">{s.value?.toLocaleString()}</span>
+                          <span className="text-sm font-medium tabular-nums">{s.value?.toLocaleString()}</span>
                         )}
                       </TableCell>
                       <TableCell className="text-xs text-muted-foreground">{s.unit}</TableCell>

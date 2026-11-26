@@ -32,7 +32,7 @@ export const SourcesPage: React.FC = () => {
   });
 
   return (
-    <div className="mx-auto max-w-7xl animate-fade-in space-y-6">
+    <div className="mx-auto max-w-7xl  space-y-6">
       <PageHeader
         title="Signal sources"
         description="Connector health, expected cadences, and ingestion freshness for upstream feeds."
@@ -44,7 +44,7 @@ export const SourcesPage: React.FC = () => {
         }
       />
 
-      <Card className="shadow-panel overflow-hidden">
+      <Card className=" overflow-hidden">
         <CardContent className="p-0">
           {isLoading ? (
             <div className="space-y-3 p-6">
@@ -64,7 +64,7 @@ export const SourcesPage: React.FC = () => {
             <EmptyState
               icon={Database}
               title="No sources registered"
-              description="Seed demo data or register connectors to populate this view."
+              description="Register Open-Meteo, clinic, or EHS connectors to populate this view."
             />
           ) : (
             <div className="overflow-x-auto">
@@ -89,7 +89,7 @@ export const SourcesPage: React.FC = () => {
                           <StatusDot status={status} pulse={status === "fresh" || status === "online"} />
                         </TableCell>
                         <TableCell>
-                          <div className="text-xs font-semibold">{s.name}</div>
+                          <div className="text-xs font-medium">{s.name}</div>
                           <div className="font-mono text-[10px] text-muted-foreground">{s.code}</div>
                         </TableCell>
                         <TableCell>

@@ -24,7 +24,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
           <Icon className="h-5 w-5" aria-hidden />
         </div>
       ) : null}
-      <p className="text-sm font-semibold text-foreground">{title}</p>
+      <p className="text-sm font-medium text-foreground">{title}</p>
       {description ? (
         <p className="mt-1 max-w-md text-xs text-muted-foreground leading-relaxed">{description}</p>
       ) : null}
