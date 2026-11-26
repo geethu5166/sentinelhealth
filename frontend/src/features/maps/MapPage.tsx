@@ -112,23 +112,19 @@ export const MapPage: React.FC = () => {
   useEffect(() => {
     if (!mapContainerRef.current || !geojson || mapRef.current) return;
 
+    // Local-only style: no remote tile requests (keeps visitor IP off third-party map CDNs).
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
       style: {
         version: 8,
-        sources: {
-          basemap: {
-            type: "raster",
-            tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
-            tileSize: 256,
-            attribution: "© OpenStreetMap contributors",
-          },
-        },
+        sources: {},
         layers: [
           {
-            id: "basemap",
-            type: "raster",
-            source: "basemap",
+            id: "background",
+            type: "background",
+            paint: {
+              "background-color": "#e8ebf0",
+            },
           },
         ],
       },

@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { UserInfo } from "../lib/api/types";
-import { apiFetch, getApiToken, setApiToken } from "../lib/api/client";
+import { apiFetch, getApiMode, getApiToken, setApiToken } from "../lib/api/client";
+import { rememberSampleSession, SAMPLE_PROFILES, sampleProfileForSession } from "../lib/api/sampleData";
 
 interface AuthContextType {
   user: UserInfo | null;
@@ -8,6 +9,7 @@ interface AuthContextType {
   isLoading: boolean;
   loginAsDemoUser: (role: string, email: string, displayName?: string) => Promise<void>;
   logout: () => void;
+  dataMode: "live" | "sample" | "unknown";
 }
 
 const AuthContext = createContext<AuthContextType>({
@@ -16,93 +18,20 @@ const AuthContext = createContext<AuthContextType>({
   isLoading: true,
   loginAsDemoUser: async () => {},
   logout: () => {},
+  dataMode: "unknown",
 });
 
-const DEMO_PROFILES: Record<string, UserInfo> = {
-  "safety@demo.local": {
-    id: "demo-user-safety",
-    email: "safety@demo.local",
-    display_name: "Vikram Patel",
-    external_id: "demo-sub-safety",
-    is_active: true,
-    current_role: "workplace_safety_manager",
-    memberships: [
-      {
-        id: "mem-safety",
-        tenant_id: "tenant-1",
-        tenant_name: "Central District Health Authority",
-        tenant_slug: "district_health_authority",
-        role: "workplace_safety_manager",
-        is_active: true,
-      },
-    ],
-  },
-  "analyst@demo.local": {
-    id: "demo-user-analyst",
-    email: "analyst@demo.local",
-    display_name: "Dr. Ananya Sharma",
-    external_id: "demo-sub-analyst",
-    is_active: true,
-    current_role: "public_health_analyst",
-    memberships: [
-      {
-        id: "mem-analyst",
-        tenant_id: "tenant-1",
-        tenant_name: "Central District Health Authority",
-        tenant_slug: "district_health_authority",
-        role: "public_health_analyst",
-        is_active: true,
-      },
-    ],
-  },
-  "ohanalyst@demo.local": {
-    id: "demo-user-oh",
-    email: "ohanalyst@demo.local",
-    display_name: "Rajesh Kumar",
-    external_id: "demo-sub-oh",
-    is_active: true,
-    current_role: "occupational_health_analyst",
-    memberships: [
-      {
-        id: "mem-oh",
-        tenant_id: "tenant-1",
-        tenant_name: "Central District Health Authority",
-        tenant_slug: "district_health_authority",
-        role: "occupational_health_analyst",
-        is_active: true,
-      },
-    ],
-  },
-  "privacy@demo.local": {
-    id: "demo-user-privacy",
-    email: "privacy@demo.local",
-    display_name: "Meera Iyer",
-    external_id: "demo-sub-privacy",
-    is_active: true,
-    current_role: "privacy_officer",
-    memberships: [
-      {
-        id: "mem-privacy",
-        tenant_id: "tenant-1",
-        tenant_name: "Central District Health Authority",
-        tenant_slug: "district_health_authority",
-        role: "privacy_officer",
-        is_active: true,
-      },
-    ],
-  },
-};
-
-function demoProfileFromToken(token: string | null): UserInfo | null {
-  if (!token?.startsWith("demo-token-")) return null;
-  const parts = token.replace("demo-token-", "").split("-");
-  const emailKey = `${parts[0]}@demo.local`;
-  return DEMO_PROFILES[emailKey] || null;
+function newSampleSessionId(): string {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+    return `sample-session-${crypto.randomUUID()}`;
+  }
+  return `sample-session-${Date.now()}-${Math.random().toString(36).slice(2)}`;
 }
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<UserInfo | null>(null);
   const [isLoading, setIsLoading] = useState(true);
+  const [dataMode, setDataMode] = useState<"live" | "sample" | "unknown">(getApiMode());
 
   const fetchProfile = useCallback(async () => {
     const token = getApiToken();
@@ -112,15 +41,25 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return;
     }
 
+    // Opaque sample sessions never hit a predictable Bearer token
+    if (token.startsWith("sample-session-")) {
+      const local = sampleProfileForSession(token);
+      setUser(local);
+      setDataMode("sample");
+      setIsLoading(false);
+      return;
+    }
+
     try {
       setIsLoading(true);
       const profile = await apiFetch<UserInfo>("/me");
       setUser(profile);
-    } catch (err) {
-      // Demo tokens may run before the API is ready — keep the local demo identity and token.
-      const demoUser = demoProfileFromToken(token);
-      if (demoUser) {
-        setUser(demoUser);
+      setDataMode(getApiMode());
+    } catch {
+      const local = sampleProfileForSession(token);
+      if (local) {
+        setUser(local);
+        setDataMode("sample");
       } else {
         setApiToken(null);
         setUser(null);
@@ -135,14 +74,39 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   }, [fetchProfile]);
 
   const loginAsDemoUser = async (role: string, email: string) => {
-    const token = `demo-token-${email.split("@")[0]}-${role}`;
-    setApiToken(token);
-    const known = DEMO_PROFILES[email];
-    if (known) {
-      setUser({ ...known, current_role: role });
-      setIsLoading(false);
+    const known = SAMPLE_PROFILES[email];
+    if (!known) {
+      throw new Error("Unknown operator identity");
     }
-    await fetchProfile();
+
+    // Probe live API with a short-lived demo token; fall back to opaque sample session.
+    const liveToken = `demo-token-${email.split("@")[0]}-${role}`;
+    let liveOk = false;
+    try {
+      const probe = await fetch("/api/v1/me", {
+        headers: { Authorization: `Bearer ${liveToken}`, Accept: "application/json" },
+      });
+      const ct = probe.headers.get("content-type") || "";
+      liveOk = probe.ok && ct.includes("application/json");
+    } catch {
+      liveOk = false;
+    }
+
+    if (liveOk) {
+      setApiToken(liveToken);
+      setUser({ ...known, current_role: role });
+      setDataMode("live");
+      setIsLoading(false);
+      await fetchProfile();
+      return;
+    }
+
+    const sessionId = newSampleSessionId();
+    rememberSampleSession(sessionId, email);
+    setApiToken(sessionId);
+    setUser({ ...known, current_role: role });
+    setDataMode("sample");
+    setIsLoading(false);
   };
 
   const logout = () => {
@@ -158,6 +122,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         isLoading,
         loginAsDemoUser,
         logout,
+        dataMode,
       }}
     >
       {children}

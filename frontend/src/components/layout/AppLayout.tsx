@@ -10,13 +10,14 @@ import { humanizeKey } from "../../lib/utils";
 
 export const AppLayout: React.FC = () => {
   const [navOpen, setNavOpen] = useState(false);
-  const { user } = useAuth();
+  const { user, dataMode } = useAuth();
+  const sample = dataMode === "sample";
 
   return (
     <div className="flex h-screen overflow-hidden bg-background">
       <Sidebar open={navOpen} onClose={() => setNavOpen(false)} />
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
-        <ScreeningNotice />
+        <ScreeningNotice sample={sample} />
         <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Button
@@ -32,8 +33,15 @@ export const AppLayout: React.FC = () => {
               <p className="truncate text-sm font-medium tracking-tight lg:hidden">SentinelHealth</p>
               <div className="hidden items-center gap-2 text-xs text-muted-foreground sm:flex">
                 {/* Signature: live screening status dot */}
-                <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
-                <span>Live console · ensemble screening online</span>
+                <span
+                  className={`inline-block h-1.5 w-1.5 rounded-full ${sample ? "bg-amber-500" : "bg-emerald-500"}`}
+                  aria-hidden
+                />
+                <span>
+                  {sample
+                    ? "Sample console · offline screening fixtures"
+                    : "Live console · ensemble screening online"}
+                </span>
               </div>
             </div>
           </div>
