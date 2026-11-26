@@ -83,7 +83,7 @@ export const AlertDetailPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-6xl animate-fade-in space-y-6">
+    <div className="mx-auto max-w-6xl  space-y-6">
       <Link
         to="/alerts"
         className="inline-flex items-center gap-1.5 text-xs text-muted-foreground hover:text-foreground"
@@ -91,20 +91,20 @@ export const AlertDetailPage: React.FC = () => {
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden /> Back to alerts
       </Link>
 
-      <div className="flex flex-col justify-between gap-4 rounded-xl border bg-card p-5 shadow-panel md:flex-row md:items-center">
+      <div className="flex flex-col justify-between gap-4 rounded-xl border bg-card p-5  md:flex-row md:items-center">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-2">
-            <span className={`rounded border px-2.5 py-0.5 text-xs font-bold capitalize ${severityBadgeClass(alert.severity)}`}>
+            <span className={`rounded border px-2.5 py-0.5 text-xs font-medium capitalize ${severityBadgeClass(alert.severity)}`}>
               {alert.severity}
             </span>
             <span className="rounded border bg-muted/60 px-2.5 py-0.5 text-xs font-medium capitalize">
               {humanizeKey(alert.evidence_class)}
             </span>
-            <span className="rounded border bg-primary/10 px-2 py-0.5 text-xs font-semibold capitalize text-primary">
+            <span className="rounded border bg-primary/10 px-2 py-0.5 text-xs font-medium capitalize text-primary">
               {humanizeKey(alert.status)}
             </span>
           </div>
-          <h1 className="font-display text-2xl font-semibold capitalize tracking-tight">
+          <h1 className="font-display text-2xl font-medium capitalize tracking-tight">
             {humanizeKey(alert.hazard)} early warning
           </h1>
           <p className="text-xs text-muted-foreground">
@@ -165,7 +165,7 @@ export const AlertDetailPage: React.FC = () => {
 
       {activeTab === "evidence" && (
         <div role="tabpanel" aria-labelledby="tab-evidence" className="space-y-6">
-          <Card className="border-primary/30 bg-primary/5 shadow-panel">
+          <Card className="border-primary/30 bg-primary/5 ">
             <CardHeader className="pb-2">
               <CardTitle className="flex items-center gap-2 text-base">
                 <ShieldAlert className="h-4 w-4 text-primary" aria-hidden /> Multi-signal corroboration
@@ -190,10 +190,10 @@ export const AlertDetailPage: React.FC = () => {
 
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
             {alert.evidences.map((ev) => (
-              <Card key={ev.id} className="shadow-panel">
+              <Card key={ev.id} className="">
                 <CardHeader className="pb-2">
                   <div className="flex items-center justify-between gap-2">
-                    <CardTitle className="text-sm font-semibold capitalize">
+                    <CardTitle className="text-sm font-medium capitalize">
                       {humanizeKey(ev.metric_code)}
                     </CardTitle>
                     <span className="rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] uppercase">
@@ -211,7 +211,7 @@ export const AlertDetailPage: React.FC = () => {
             ))}
           </div>
 
-          <Card className="shadow-panel">
+          <Card className="">
             <CardHeader>
               <CardTitle className="text-sm">Evidence data points</CardTitle>
             </CardHeader>
@@ -232,7 +232,7 @@ export const AlertDetailPage: React.FC = () => {
                     <tr key={ev.id}>
                       <td className="p-2.5 capitalize">{humanizeKey(ev.signal_family)}</td>
                       <td className="p-2.5 font-mono">{ev.metric_code}</td>
-                      <td className="p-2.5 text-right font-bold">
+                      <td className="p-2.5 text-right font-medium">
                         {formatSuppressed(ev.observed_value, ev.is_suppressed)}
                       </td>
                       <td className="p-2.5 text-right text-muted-foreground">
@@ -241,7 +241,7 @@ export const AlertDetailPage: React.FC = () => {
                       <td className="p-2.5 text-right text-destructive">
                         {ev.is_suppressed ? "—" : `+${ev.excess || 0}`}
                       </td>
-                      <td className="p-2.5 text-right font-mono font-semibold">
+                      <td className="p-2.5 text-right font-mono font-medium">
                         +{ev.standardised_residual || 0}σ
                       </td>
                     </tr>
@@ -254,7 +254,7 @@ export const AlertDetailPage: React.FC = () => {
       )}
 
       {activeTab === "playbook" && (
-        <Card role="tabpanel" aria-labelledby="tab-playbook" className="shadow-panel">
+        <Card role="tabpanel" aria-labelledby="tab-playbook" className="">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
               <FileText className="h-4 w-4 text-primary" aria-hidden /> Prevention playbook
@@ -265,7 +265,7 @@ export const AlertDetailPage: React.FC = () => {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2 rounded-lg border bg-muted/30 p-4">
-              <h4 className="text-sm font-bold">Recommended preventive action</h4>
+              <h4 className="text-sm font-medium">Recommended preventive action</h4>
               <p className="text-sm text-foreground/90">
                 {alert.recommended_action ||
                   "Implement mandatory shaded rest cycles and continuous hydration points. Review high physical workload shifts."}
@@ -274,13 +274,13 @@ export const AlertDetailPage: React.FC = () => {
             <div className="grid grid-cols-1 gap-4 text-xs sm:grid-cols-2">
               <div className="rounded-md border p-3">
                 <span className="text-muted-foreground">Accountable role</span>
-                <p className="mt-0.5 font-semibold capitalize">
+                <p className="mt-0.5 font-medium capitalize">
                   {humanizeKey(alert.responsible_role) || "Workplace safety manager"}
                 </p>
               </div>
               <div className="rounded-md border p-3">
                 <span className="text-muted-foreground">Required approval</span>
-                <p className="mt-0.5 font-semibold capitalize">Occupational health analyst</p>
+                <p className="mt-0.5 font-medium capitalize">Occupational health analyst</p>
               </div>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4">
@@ -289,7 +289,7 @@ export const AlertDetailPage: React.FC = () => {
               </span>
               <Link
                 to="/tasks"
-                className="inline-flex items-center rounded bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground shadow hover:bg-primary/90"
+                className="inline-flex items-center rounded bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground shadow hover:bg-primary/90"
               >
                 View assigned tasks →
               </Link>
@@ -299,7 +299,7 @@ export const AlertDetailPage: React.FC = () => {
       )}
 
       {activeTab === "timeline" && (
-        <Card role="tabpanel" aria-labelledby="tab-timeline" className="shadow-panel">
+        <Card role="tabpanel" aria-labelledby="tab-timeline" className="">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
               <History className="h-4 w-4 text-primary" aria-hidden /> Audit trail
@@ -316,7 +316,7 @@ export const AlertDetailPage: React.FC = () => {
                 alert.state_events.map((evt) => (
                   <div key={evt.id} className="flex items-start gap-3 border-l-2 border-primary/40 py-1 pl-4">
                     <div className="space-y-1">
-                      <p className="text-xs font-semibold">
+                      <p className="text-xs font-medium">
                         Transitioned to <span className="uppercase text-primary">{evt.to_status}</span>
                       </p>
                       <p className="text-xs text-foreground/80">{evt.reason}</p>
@@ -328,7 +328,7 @@ export const AlertDetailPage: React.FC = () => {
             </div>
 
             <div className="mt-8 space-y-3 border-t pt-6">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+              <h4 className="text-xs font-medium r text-muted-foreground">
                 Advance workflow state
               </h4>
               <div className="flex flex-col gap-3 sm:flex-row">

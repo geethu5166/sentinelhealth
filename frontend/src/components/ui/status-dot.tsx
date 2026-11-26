@@ -47,9 +47,9 @@ export const StatusDot: React.FC<StatusDotProps> = ({
   const display = label || (status ? status.replace(/_/g, " ") : "Unknown");
 
   return (
-    <span className={cn("inline-flex items-center gap-1.5 text-xs font-semibold capitalize", TEXT_CLASS[tone], className)}>
+    <span className={cn("inline-flex items-center gap-1.5 text-xs font-medium capitalize", TEXT_CLASS[tone], className)}>
       <span
-        className={cn("h-2 w-2 rounded-full", TONE_CLASS[tone], pulse && tone !== "offline" && tone !== "unknown" && "animate-pulse")}
+        className={cn("h-1.5 w-1.5 rounded-full", TONE_CLASS[tone])}
         aria-hidden
       />
       {display}

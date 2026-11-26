@@ -38,7 +38,7 @@ export const TasksPage: React.FC = () => {
   };
 
   return (
-    <div className="mx-auto max-w-7xl animate-fade-in space-y-6">
+    <div className="mx-auto max-w-7xl  space-y-6">
       <PageHeader
         title="Mitigation tasks"
         description="Track assigned playbook tasks, responsible roles, completion evidence, and supervisory sign-offs."
@@ -68,7 +68,7 @@ export const TasksPage: React.FC = () => {
       ) : null}
 
       {completingTaskId ? (
-        <Card className="border-primary bg-primary/5 shadow-panel">
+        <Card className="border-primary bg-primary/5 ">
           <CardHeader className="pb-3">
             <CardTitle className="text-sm">Record completion evidence</CardTitle>
             <CardDescription className="text-xs">
@@ -109,7 +109,7 @@ export const TasksPage: React.FC = () => {
         </Card>
       ) : null}
 
-      <Card className="shadow-panel overflow-hidden">
+      <Card className=" overflow-hidden">
         <CardContent className="p-0">
           {isLoading ? (
             <div className="space-y-3 p-6">
@@ -149,7 +149,7 @@ export const TasksPage: React.FC = () => {
                     <TableRow key={t.id}>
                       <TableCell>
                         <span
-                          className={`rounded border px-2 py-0.5 text-[10px] font-bold uppercase ${
+                          className={`rounded border px-2 py-0.5 text-[10px] font-medium uppercase ${
                             t.status === "completed"
                               ? "border-emerald-300 bg-emerald-100 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950 dark:text-emerald-200"
                               : "border-amber-300 bg-amber-100 text-amber-800 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-200"
@@ -159,7 +159,7 @@ export const TasksPage: React.FC = () => {
                         </span>
                       </TableCell>
                       <TableCell>
-                        <div className="text-xs font-semibold">{t.title}</div>
+                        <div className="text-xs font-medium">{t.title}</div>
                         <div className="text-[11px] text-muted-foreground">
                           {t.approval_required
                             ? "· Requires occupational health sign-off"
@@ -170,7 +170,7 @@ export const TasksPage: React.FC = () => {
                         {humanizeKey(t.assigned_role)}
                       </TableCell>
                       <TableCell>
-                        <span className="font-mono text-xs font-semibold">Tier {t.priority}</span>
+                        <span className="font-mono text-xs font-medium">Tier {t.priority}</span>
                       </TableCell>
                       <TableCell className="text-xs text-muted-foreground">
                         {t.due_at ? formatTimestamp(t.due_at) : "Immediate"}

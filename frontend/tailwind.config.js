@@ -6,7 +6,7 @@ export default {
     extend: {
       fontFamily: {
         sans: ['"IBM Plex Sans"', 'Segoe UI', 'sans-serif'],
-        display: ['Sora', '"IBM Plex Sans"', 'Segoe UI', 'sans-serif'],
+        display: ['"IBM Plex Sans"', 'Segoe UI', 'sans-serif'],
         mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
@@ -53,16 +53,10 @@ export default {
         sm: 'calc(var(--radius) - 4px)',
       },
       boxShadow: {
-        panel: '0 1px 2px hsl(192 40% 12% / 0.04), 0 8px 24px hsl(192 40% 12% / 0.06)',
+        panel: '0 1px 2px rgba(0,0,0,0.05)',
       },
-      keyframes: {
-        'fade-up': {
-          from: { opacity: '0', transform: 'translateY(12px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
-        },
-      },
-      animation: {
-        'fade-up': 'fade-up 0.55s ease-out both',
+      transitionTimingFunction: {
+        unslop: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },

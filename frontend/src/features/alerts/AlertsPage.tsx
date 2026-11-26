@@ -26,15 +26,15 @@ export const AlertsPage: React.FC = () => {
   const { data: geographies } = useGeographies();
 
   return (
-    <div className="mx-auto max-w-7xl animate-fade-in space-y-6">
+    <div className="mx-auto max-w-7xl  space-y-6">
       <PageHeader
         title="Surveillance alerts"
         description="Multi-signal health early warnings requiring review, investigation, and preventive mitigation."
       />
 
-      <Card className="shadow-panel">
+      <Card className="">
         <CardContent className="flex flex-wrap items-end gap-3 p-4">
-          <div className="flex items-center gap-2 pb-1.5 text-xs font-semibold text-muted-foreground">
+          <div className="flex items-center gap-2 pb-1.5 text-xs font-medium text-muted-foreground">
             <Filter className="h-4 w-4" aria-hidden /> Filters
           </div>
 
@@ -102,7 +102,7 @@ export const AlertsPage: React.FC = () => {
         </CardContent>
       </Card>
 
-      <Card className="shadow-panel overflow-hidden">
+      <Card className=" overflow-hidden">
         <CardContent className="p-0">
           {isLoading ? (
             <div className="space-y-3 p-6">
@@ -142,12 +142,12 @@ export const AlertsPage: React.FC = () => {
                   {alerts.map((a) => (
                     <TableRow key={a.id} className={`border-l-4 ${severityAccentClass(a.severity)}`}>
                       <TableCell>
-                        <span className={`rounded border px-2 py-0.5 text-[11px] font-semibold capitalize ${severityBadgeClass(a.severity)}`}>
+                        <span className={`rounded border px-2 py-0.5 text-[11px] font-medium capitalize ${severityBadgeClass(a.severity)}`}>
                           {a.severity}
                         </span>
                       </TableCell>
                       <TableCell>
-                        <div className="text-sm font-semibold capitalize">{humanizeKey(a.hazard)}</div>
+                        <div className="text-sm font-medium capitalize">{humanizeKey(a.hazard)}</div>
                         <div className="text-xs text-muted-foreground">
                           {a.geography_name}
                           {a.workplace_name ? ` · ${a.workplace_name}` : ""}
@@ -157,7 +157,7 @@ export const AlertsPage: React.FC = () => {
                         <span className="text-xs capitalize">{humanizeKey(a.evidence_class)}</span>
                       </TableCell>
                       <TableCell>
-                        <span className="font-mono text-xs font-bold">{a.evidence_score ?? "—"} / 100</span>
+                        <span className="font-mono text-xs font-medium">{a.evidence_score ?? "—"} / 100</span>
                       </TableCell>
                       <TableCell>
                         <span className="rounded border bg-muted/50 px-2 py-0.5 text-xs capitalize">
@@ -168,7 +168,7 @@ export const AlertsPage: React.FC = () => {
                         {formatTimestamp(a.first_detected_at)}
                       </TableCell>
                       <TableCell className="text-right">
-                        <Link to={`/alerts/${a.id}`} className="text-xs font-semibold text-primary hover:underline">
+                        <Link to={`/alerts/${a.id}`} className="text-xs font-medium text-primary hover:underline">
                           Review evidence →
                         </Link>
                       </TableCell>

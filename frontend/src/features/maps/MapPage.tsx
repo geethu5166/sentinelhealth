@@ -224,14 +224,14 @@ export const MapPage: React.FC = () => {
   }, [geojson, severityByName, mapReady, syncSelectedDistrict]);
 
   return (
-    <div className="mx-auto max-w-7xl animate-fade-in space-y-6">
+    <div className="mx-auto max-w-7xl  space-y-6">
       <PageHeader
         title="Aggregate geography"
         description="District polygons only — no household points or individual coordinates are collected or plotted."
       />
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <Card className="shadow-panel lg:col-span-2">
+        <Card className=" lg:col-span-2">
           <CardHeader className="pb-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <CardTitle className="flex items-center gap-2 text-base">
@@ -254,7 +254,7 @@ export const MapPage: React.FC = () => {
               <div className="relative overflow-hidden rounded-lg border">
                 <div ref={mapContainerRef} className="h-80 w-full" role="img" aria-label="District severity map" />
                 <div className="absolute bottom-3 left-3 rounded border bg-card/95 px-2.5 py-1.5 text-[11px] text-muted-foreground shadow-sm backdrop-blur">
-                  <div className="mb-1 font-semibold text-foreground">Severity</div>
+                  <div className="mb-1 font-medium text-foreground">Severity</div>
                   <div className="flex flex-wrap gap-2">
                     {Object.entries(SEVERITY_COLORS)
                       .filter(([k]) => k !== "none")
@@ -272,7 +272,7 @@ export const MapPage: React.FC = () => {
         </Card>
 
         <div className="space-y-4">
-          <Card className="shadow-panel">
+          <Card className="">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-sm">
                 <MapPin className="h-4 w-4 text-primary" aria-hidden /> District profile
@@ -283,21 +283,21 @@ export const MapPage: React.FC = () => {
                 <>
                   <div>
                     <span className="text-muted-foreground">Boundary</span>
-                    <p className="mt-0.5 text-sm font-semibold">{selectedDistrict.name}</p>
+                    <p className="mt-0.5 text-sm font-medium">{selectedDistrict.name}</p>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Level</span>
-                    <p className="mt-0.5 font-mono text-[11px] uppercase font-semibold">{selectedDistrict.level}</p>
+                    <p className="mt-0.5 font-mono text-[11px] uppercase font-medium">{selectedDistrict.level}</p>
                   </div>
                   <div>
                     <span className="text-muted-foreground">Population estimate</span>
-                    <p className="mt-0.5 text-sm font-semibold">
+                    <p className="mt-0.5 text-sm font-medium">
                       {selectedDistrict.population_estimate?.toLocaleString()} residents
                     </p>
                   </div>
                   {selectedDistrict.severity && selectedDistrict.severity !== "none" ? (
                     <div className="flex flex-wrap items-center gap-2 pt-1">
-                      <span className={`rounded border px-2 py-0.5 text-[11px] font-semibold capitalize ${severityBadgeClass(selectedDistrict.severity)}`}>
+                      <span className={`rounded border px-2 py-0.5 text-[11px] font-medium capitalize ${severityBadgeClass(selectedDistrict.severity)}`}>
                         {selectedDistrict.severity}
                       </span>
                       {selectedDistrict.hazard ? (
@@ -316,9 +316,9 @@ export const MapPage: React.FC = () => {
             </CardContent>
           </Card>
 
-          <Card className="border-amber-500/30 bg-amber-500/5 shadow-panel">
+          <Card className="border-amber-500/30 bg-amber-500/5 ">
             <CardHeader className="pb-2">
-              <CardTitle className="flex items-center gap-1.5 text-xs font-semibold text-amber-700 dark:text-amber-400">
+              <CardTitle className="flex items-center gap-1.5 text-xs font-medium text-amber-700 dark:text-amber-400">
                 <Info className="h-3.5 w-3.5" aria-hidden /> Spatial uncertainty
               </CardTitle>
             </CardHeader>

@@ -48,7 +48,7 @@ export const ValidationPage: React.FC = () => {
   const results = latest || (prior?.metrics ? prior : null);
 
   return (
-    <div className="mx-auto max-w-5xl animate-fade-in space-y-8">
+    <div className="mx-auto max-w-5xl  space-y-8">
       <PageHeader
         title="Replay validation"
         description="Chronological holdout replay with withheld labels. Metrics certify pipeline wiring, not clinical effectiveness."
@@ -78,33 +78,33 @@ export const ValidationPage: React.FC = () => {
         <>
           <div className="grid grid-cols-2 gap-6 border-y border-border/80 py-8 sm:grid-cols-4">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Sensitivity</p>
-              <p className="mt-2 font-display text-3xl font-semibold text-emerald-700 dark:text-emerald-400">
+              <p className="text-[11px] text-muted-foreground">Sensitivity</p>
+              <p className="mt-2 font-display text-3xl font-medium text-emerald-700 dark:text-emerald-400">
                 {(Number(results.metrics.event_sensitivity) * 100).toFixed(0)}%
               </p>
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Alert PPV</p>
-              <p className="mt-2 font-display text-3xl font-semibold">
+              <p className="text-[11px] text-muted-foreground">Alert PPV</p>
+              <p className="mt-2 font-display text-3xl font-medium">
                 {(Number(results.metrics.alert_ppv) * 100).toFixed(1)}%
               </p>
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">False alarms / week</p>
-              <p className="mt-2 font-display text-3xl font-semibold">
+              <p className="text-[11px] text-muted-foreground">False alarms / week</p>
+              <p className="mt-2 font-display text-3xl font-medium">
                 {Number(results.metrics.false_alarm_burden_per_week)}
               </p>
             </div>
             <div>
-              <p className="text-[11px] uppercase tracking-[0.16em] text-muted-foreground">Action lead</p>
-              <p className="mt-2 font-display text-3xl font-semibold">
+              <p className="text-[11px] text-muted-foreground">Action lead</p>
+              <p className="mt-2 font-display text-3xl font-medium">
                 +{Number(results.metrics.useful_action_lead_days) * 24}h
               </p>
             </div>
           </div>
 
           <section className="space-y-3">
-            <h2 className="flex items-center gap-2 font-display text-base font-semibold">
+            <h2 className="flex items-center gap-2 font-display text-base font-medium">
               <AlertTriangle className="h-4 w-4 text-primary" /> Limitations
             </h2>
             <ul className="list-disc space-y-1.5 pl-5 text-xs text-muted-foreground">

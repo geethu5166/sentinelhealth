@@ -29,14 +29,14 @@ export const GovernancePage: React.FC = () => {
   });
 
   return (
-    <div className="mx-auto max-w-5xl animate-fade-in space-y-10">
+    <div className="mx-auto max-w-5xl  space-y-10">
       <PageHeader
         title="Governance & privacy"
         description="Authorisation boundaries, small-cell disclosure controls, and append-only audit review."
       />
 
       <section className="rounded-xl border border-destructive/30 bg-destructive/5 px-5 py-4">
-        <h2 className="flex items-center gap-2 text-sm font-semibold text-destructive">
+        <h2 className="flex items-center gap-2 text-sm font-medium text-destructive">
           <Ban className="h-4 w-4" /> Prohibited uses
         </h2>
         <ul className="mt-3 list-disc space-y-1.5 pl-5 text-xs text-muted-foreground">
@@ -50,56 +50,56 @@ export const GovernancePage: React.FC = () => {
 
       <section className="grid gap-8 border-y border-border/80 py-8 sm:grid-cols-2">
         <div className="space-y-3">
-          <h2 className="flex items-center gap-2 font-display text-base font-semibold">
+          <h2 className="flex items-center gap-2 font-display text-base font-medium">
             <UserCheck className="h-4 w-4 text-primary" /> Active credentials
           </h2>
           <dl className="space-y-3 text-sm">
             <div>
-              <dt className="text-[11px] uppercase tracking-wide text-muted-foreground">Identity</dt>
-              <dd className="mt-0.5 font-semibold">
+              <dt className="text-[11px] text-muted-foreground">Identity</dt>
+              <dd className="mt-0.5 font-medium">
                 {user?.display_name} · {user?.email}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] uppercase tracking-wide text-muted-foreground">Role</dt>
-              <dd className="mt-0.5 font-mono text-xs font-semibold uppercase text-primary">
+              <dt className="text-[11px] text-muted-foreground">Role</dt>
+              <dd className="mt-0.5 font-mono text-xs font-medium text-primary">
                 {humanizeKey(user?.current_role)}
               </dd>
             </div>
             <div>
-              <dt className="text-[11px] uppercase tracking-wide text-muted-foreground">Tenant isolation</dt>
+              <dt className="text-[11px] text-muted-foreground">Tenant isolation</dt>
               <dd className="mt-0.5 text-sm font-medium">{tenantName} · PostgreSQL RLS</dd>
             </div>
           </dl>
         </div>
 
         <div className="space-y-3">
-          <h2 className="flex items-center gap-2 font-display text-base font-semibold">
+          <h2 className="flex items-center gap-2 font-display text-base font-medium">
             <Lock className="h-4 w-4 text-primary" /> Disclosure controls
           </h2>
           <dl className="divide-y border-y border-border/70 text-sm">
             <div className="flex justify-between gap-3 py-2.5">
               <dt className="text-muted-foreground">Minimum contributors</dt>
-              <dd className="font-mono text-xs font-semibold">≥ 10</dd>
+              <dd className="font-mono text-xs font-medium">≥ 10</dd>
             </div>
             <div className="flex justify-between gap-3 py-2.5">
               <dt className="text-muted-foreground">Small-cell masking</dt>
-              <dd className="font-mono text-xs font-semibold">1–4 suppressed</dd>
+              <dd className="font-mono text-xs font-medium">1–4 suppressed</dd>
             </div>
             <div className="flex justify-between gap-3 py-2.5">
               <dt className="text-muted-foreground">Complementary suppression</dt>
-              <dd className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Enforced</dd>
+              <dd className="text-xs font-medium text-emerald-700 dark:text-emerald-400">Enforced</dd>
             </div>
             <div className="flex justify-between gap-3 py-2.5">
               <dt className="text-muted-foreground">Export formula sanitization</dt>
-              <dd className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">Active</dd>
+              <dd className="text-xs font-medium text-emerald-700 dark:text-emerald-400">Active</dd>
             </div>
           </dl>
         </div>
       </section>
 
       <section className="space-y-4">
-        <h2 className="flex items-center gap-2 font-display text-base font-semibold">
+        <h2 className="flex items-center gap-2 font-display text-base font-medium">
           <ScrollText className="h-4 w-4 text-primary" /> Recent audit events
         </h2>
         {audit.isError ? (

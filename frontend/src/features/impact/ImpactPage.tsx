@@ -31,7 +31,7 @@ export const ImpactPage: React.FC = () => {
   const feedsUnavailable = Boolean(overview.error || tasks.error);
 
   return (
-    <div className="mx-auto max-w-5xl animate-fade-in space-y-10">
+    <div className="mx-auto max-w-5xl  space-y-10">
       <PageHeader
         title="Operational impact"
         description="Live tallies from alerts and mitigation tasks. Causal health claims require prospective evaluation design."
@@ -39,7 +39,7 @@ export const ImpactPage: React.FC = () => {
           feedsUnavailable ? (
             <button
               type="button"
-              className="text-xs font-semibold text-primary hover:underline"
+              className="text-xs font-medium text-primary hover:underline"
               onClick={() => {
                 overview.refetch();
                 tasks.refetch();
@@ -60,18 +60,18 @@ export const ImpactPage: React.FC = () => {
 
       <section className="grid grid-cols-1 gap-8 border-y border-border/80 py-8 sm:grid-cols-3">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Active episodes</p>
-          <p className="mt-2 font-display text-4xl font-semibold tabular-nums">{stats.active}</p>
+          <p className="text-[11px] text-muted-foreground">Active episodes</p>
+          <p className="mt-2 font-display text-4xl font-medium tabular-nums">{stats.active}</p>
           <p className="mt-1 text-xs text-muted-foreground">Open surveillance episodes</p>
         </div>
         <div>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Mitigations pending</p>
-          <p className="mt-2 font-display text-4xl font-semibold tabular-nums">{stats.pending}</p>
+          <p className="text-[11px] text-muted-foreground">Mitigations pending</p>
+          <p className="mt-2 font-display text-4xl font-medium tabular-nums">{stats.pending}</p>
           <p className="mt-1 text-xs text-muted-foreground">Assigned playbook actions</p>
         </div>
         <div>
-          <p className="text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Completed actions</p>
-          <p className="mt-2 font-display text-4xl font-semibold tabular-nums">{stats.completed}</p>
+          <p className="text-[11px] text-muted-foreground">Completed actions</p>
+          <p className="mt-2 font-display text-4xl font-medium tabular-nums">{stats.completed}</p>
           <p className="mt-1 text-xs text-muted-foreground">Verified or closed tasks</p>
         </div>
       </section>
@@ -79,10 +79,10 @@ export const ImpactPage: React.FC = () => {
       <section className="space-y-4">
         <div className="flex items-end justify-between gap-3">
           <div>
-            <h2 className="font-display text-lg font-semibold">Queue needing attention</h2>
-            <p className="text-xs text-muted-foreground">Newest open alerts awaiting review.</p>
+            <h2 className="font-display text-lg font-medium">Queue needing attention</h2>
+            <p className="text-xs text-muted-foreground">Newest open alerts awaiting review</p>
           </div>
-          <Link to="/alerts" className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline">
+          <Link to="/alerts" className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline">
             All alerts <ArrowRight className="h-3.5 w-3.5" />
           </Link>
         </div>
@@ -97,7 +97,7 @@ export const ImpactPage: React.FC = () => {
             {(alerts.data || []).slice(0, 5).map((alert) => (
               <li key={alert.id} className="flex flex-col gap-2 py-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                  <p className="text-sm font-semibold capitalize">
+                  <p className="text-sm font-medium capitalize">
                     {humanizeKey(alert.hazard)} · {alert.geography_name || "Unscoped geography"}
                   </p>
                   <p className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
@@ -107,7 +107,7 @@ export const ImpactPage: React.FC = () => {
                 </div>
                 <Link
                   to={`/alerts/${alert.id}`}
-                  className="inline-flex items-center gap-1 text-xs font-semibold text-primary hover:underline"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
                 >
                   Investigate <ArrowRight className="h-3.5 w-3.5" />
                 </Link>

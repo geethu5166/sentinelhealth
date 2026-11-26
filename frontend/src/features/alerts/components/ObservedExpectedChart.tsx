@@ -32,7 +32,7 @@ export const ObservedExpectedChart: React.FC<ChartProps> = ({ evidence, title })
   if (evidence.is_suppressed) {
     return (
       <div className="flex h-56 flex-col items-center justify-center rounded-lg border border-dashed bg-muted/20 p-6 text-center">
-        <span className="text-sm font-semibold text-muted-foreground">Chart suppressed for privacy</span>
+        <span className="text-sm font-medium text-muted-foreground">Chart suppressed for privacy</span>
         <p className="mt-1 max-w-sm text-xs text-muted-foreground">
           Observed counts or contributor cohorts fall below the privacy threshold.
         </p>
@@ -43,7 +43,7 @@ export const ObservedExpectedChart: React.FC<ChartProps> = ({ evidence, title })
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
-        <span className="font-semibold">{title}</span>
+        <span className="font-medium">{title}</span>
         <span className="font-mono text-muted-foreground">
           residual <strong className="text-foreground">+{residual.toFixed(2)}σ</strong>
           {Number.isFinite(lower) && Number.isFinite(upper) ? (

@@ -13,11 +13,11 @@ export const AppLayout: React.FC = () => {
   const { user } = useAuth();
 
   return (
-    <div className="flex h-screen overflow-hidden bg-transparent">
+    <div className="flex h-screen overflow-hidden bg-background">
       <Sidebar open={navOpen} onClose={() => setNavOpen(false)} />
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <ScreeningNotice />
-        <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b bg-card/80 px-4 backdrop-blur sm:px-6">
+        <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-4 sm:px-6">
           <div className="flex min-w-0 items-center gap-3">
             <Button
               variant="ghost"
@@ -26,29 +26,28 @@ export const AppLayout: React.FC = () => {
               onClick={() => setNavOpen(true)}
               aria-label="Open navigation"
             >
-              <Menu className="h-5 w-5" />
+              <Menu className="h-5 w-5" strokeWidth={1.5} />
             </Button>
             <div className="min-w-0">
-              <p className="truncate font-display text-sm font-semibold tracking-tight lg:hidden">
-                SentinelHealth
-              </p>
+              <p className="truncate text-sm font-medium tracking-tight lg:hidden">SentinelHealth</p>
               <div className="hidden items-center gap-2 text-xs text-muted-foreground sm:flex">
-                <span className="inline-block h-2 w-2 animate-pulse rounded-full bg-emerald-500" aria-hidden />
+                {/* Signature: live screening status dot */}
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-emerald-500" aria-hidden />
                 <span>Live console · ensemble screening online</span>
               </div>
             </div>
           </div>
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="hidden text-right md:block">
-              <p className="truncate text-xs font-semibold">{user?.display_name}</p>
-              <p className="truncate text-[10px] capitalize text-muted-foreground">
+            <div className="hidden text-end md:block">
+              <p className="truncate text-xs font-medium">{user?.display_name}</p>
+              <p className="truncate text-[11px] capitalize text-muted-foreground">
                 {humanizeKey(user?.current_role)}
               </p>
             </div>
             <ThemeToggle />
           </div>
         </header>
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6">
+        <main className="flex-1 overflow-y-auto p-6 sm:p-8">
           <Outlet />
         </main>
       </div>
